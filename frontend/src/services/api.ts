@@ -38,7 +38,8 @@ interface DemoState {
 const STORAGE_KEY = 'pgp_demo_state_v3';
 
 // ─── Axios Instance Setup ──────────────────────────────────────────────────────
-const BACKEND_BASE_URL = 'http://localhost:8000/api';
+const BACKEND_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+
 
 export const axiosInstance = axios.create({
   baseURL: BACKEND_BASE_URL,

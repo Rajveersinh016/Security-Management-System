@@ -37,8 +37,13 @@ app.add_middleware(
 )
 
 # ─── Static Files (Uploads) ────────────────────────────────────────────────────
-os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
+try:
+    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+    if os.path.exists(settings.UPLOAD_DIR):
+        app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
+except Exception:
+    pass
+
 
 # ─── Register Routers ──────────────────────────────────────────────────────────
 app.include_router(auth.router,             prefix=settings.API_V1_STR)
